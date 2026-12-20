@@ -3,7 +3,7 @@
 priv struct Sub(@immut_hashmap.HashMap[VarId, Val])
 
 ///|
-let empty_substitution : Sub = Sub(@immut_hashmap.new())
+let empty_substitution : Sub = Sub(@immut_hashmap.empty())
 
 ///|
 fn walk(s : Sub, v : Val) -> Val {
@@ -35,7 +35,7 @@ fn Sub::unify(s : Sub, v1 : Val, v2 : Val) -> Sub? {
     if occur_in_fx(wv) {
       None
     } else {
-      Some(Sub(s.0.add(fx, wv)))
+      Some(Sub(s.0.insert(fx, wv)))
     }
   }
 

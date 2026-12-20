@@ -39,15 +39,19 @@ type Goal
 pub impl BitAnd for Goal
 pub impl BitOr for Goal
 
+#derive(Eq)
 pub(all) enum Val {
-  Int(Int)
+  Int(Int32)
   Nil
   Pair(Val, Val)
   Var(VarId)
-} derive(Eq)
+}
+pub fn Val::equal(Self, Self) -> Bool
 pub impl Show for Val
 
-type VarId derive(Eq)
+#derive(Eq)
+type VarId
+pub fn VarId::equal(Self, Self) -> Bool
 pub impl Hash for VarId
 pub impl Show for VarId
 

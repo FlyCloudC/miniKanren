@@ -1,6 +1,10 @@
 ///|
 /// Represents a unique identifier for logic variables.
-struct VarId(Int) derive(Eq)
+#derive(Eq)
+struct VarId(Int32)
+
+///|
+pub extend VarId with Eq::{equal}
 
 ///|
 pub impl Hash for VarId with fn hash_combine(self, hasher) {
@@ -13,12 +17,16 @@ pub impl Hash for VarId with fn hash(self) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum Val {
-  Int(Int)
+  Int(Int32)
   Nil
   Pair(Val, Val)
   Var(VarId)
-} derive(Eq)
+}
+
+///|
+pub extend Val with Eq::{equal}
 
 ///|
 /// Creates a list from an array of values. The resulting list is represented
@@ -84,7 +92,7 @@ pub impl Show for Val with fn output(self, logger) {
 }
 
 ///|
-const SUBSCRIPT_0 : Int = '₀'
+const SUBSCRIPT_0 : Int32 = '₀'
 
 ///|
 pub impl Show for VarId with fn output(self, logger) {

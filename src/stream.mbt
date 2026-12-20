@@ -8,7 +8,7 @@ priv enum Stream[A] {
 ///|
 fn[A] Stream::iter(self : Stream[A]) -> Iter[A] {
   let mut s = self
-  Iter::new(() => {
+  Iter(() => {
     for s_ = s {
       match s_ {
         Empty => break None
